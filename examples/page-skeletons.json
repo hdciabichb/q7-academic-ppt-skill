@@ -1,0 +1,78 @@
+{
+  "_note": "页面骨架库：只是可复用的结构模板（版式/要点数/备注提问/证据类型），不是任何正式案例的答案。按论文实际内容替换 title/bullets/evidence 后才可用。",
+  "skeletons": [
+    {
+      "role": "hook",
+      "layout": "title",
+      "max_bullets": 2,
+      "purpose": "一句话交出全篇唯一主线，不铺背景",
+      "notes_prompts": ["承上：无，本页定场", "强调：只留一个悬念/一个数字", "预判：听众第一个反问是什么"],
+      "evidence_types": ["section"],
+      "failure_modes": ["把摘要整段搬上来", "标题是论文题目而不是主张"]
+    },
+    {
+      "role": "problem",
+      "layout": "bullets",
+      "max_bullets": 4,
+      "purpose": "把主线落到一个可量化的瓶颈上",
+      "notes_prompts": ["承上：从标题页的悬念落到具体瓶颈", "强调：这几条来自哪一节，未做单位换算", "预判：实测证据在哪一页"],
+      "evidence_types": ["quote", "section"],
+      "failure_modes": ["背景铺三页", "用'很重要'代替数字"]
+    },
+    {
+      "role": "method",
+      "layout": "bullets+figure",
+      "max_bullets": 4,
+      "purpose": "说清机制，图只承载结构不承载数值",
+      "notes_prompts": ["承上：问题页给的瓶颈如何被绕开", "强调：这张图是示意，不能读数", "预判：与最接近的已有方法的差别"],
+      "evidence_types": ["quote", "figure"],
+      "failure_modes": ["公式整段粘贴", "从示意图里读出数字"]
+    },
+    {
+      "role": "result",
+      "layout": "chart",
+      "max_bullets": 3,
+      "purpose": "主结果：一个指标 + 一个对照 + 一个代价",
+      "notes_prompts": ["承上：方法页的设计换来什么", "强调：数字逐字来自哪张表，未取整", "预判：提升是否只在子集成立"],
+      "evidence_types": ["quote", "table"],
+      "chart_rules": ["values 必须与数据表逐字一致", "source 写表号", "caption 注明取自哪张表"],
+      "failure_modes": ["曲线是凭印象画的", "只报最好的一组"]
+    },
+    {
+      "role": "result",
+      "layout": "bullets",
+      "max_bullets": 4,
+      "purpose": "消融/分组：收益来自哪个部件",
+      "notes_prompts": ["承上：主结果之外要拆解来源", "强调：每个降幅都是原文数字", "预判：是否只在高设定下成立"],
+      "evidence_types": ["quote", "table"],
+      "failure_modes": ["只给结论不给对照", "把不同设定的数字混在一页"]
+    },
+    {
+      "role": "limitation",
+      "layout": "bullets",
+      "max_bullets": 4,
+      "purpose": "给出结论成立的边界，避免被误读为普遍成立",
+      "notes_prompts": ["承上：收益需要边界说明", "强调：这些是原文自述限制，不是我们的推测", "预判：能否靠调参解决"],
+      "evidence_types": ["quote", "section"],
+      "failure_modes": ["回避限制", "把限制写成未来工作"]
+    },
+    {
+      "role": "conclusion",
+      "layout": "bullets",
+      "max_bullets": 4,
+      "purpose": "问题-方法-结果-限制压成一页收尾",
+      "notes_prompts": ["承上：四件事收束", "强调：结论强度与证据一致，不加强语气", "预判：下一步做什么"],
+      "evidence_types": ["section", "quote"],
+      "failure_modes": ["结论超出证据", "复述结果数字却不带该页证据"]
+    },
+    {
+      "role": "backup",
+      "layout": "bullets",
+      "max_bullets": 5,
+      "purpose": "预判追问的备用页，不进主线页数",
+      "notes_prompts": ["承上：主线已收尾，这里回答可能被追问的点", "强调：只放证据，不放新主张"],
+      "evidence_types": ["quote", "table"],
+      "failure_modes": ["把备用页当主线页凑数"]
+    }
+  ]
+}
